@@ -20,6 +20,96 @@
           } 
         } 
       ] 
+    },
+    {
+      "id":  "L",
+       "actions":  [
+        {
+          "trigger":  {
+            "type":  "timestamp",
+             "data":  "1000"
+          },
+           "event":  {
+            "type": "sendEvent",
+            "data":  "Lstart"
+          } 
+        } 
+      ] 
+    },
+    {
+      "id":  "L",
+       "actions":  [
+        {
+          "trigger":  {
+            "type":  "timestamp",
+             "data":  "1000"
+          },
+           "event":  {
+            "type": "sendEvent",
+            "data":  "LnextStep"
+          } 
+        } 
+      ] 
+    },
+    {
+      "id":  "B4",
+       "actions":  [
+        {
+          "trigger":  {
+            "type":  "timestamp",
+             "data":  "1000"
+          },
+           "event":  {
+            "type": "sendEvent",
+            "data":  "B4startB"
+          } 
+        } 
+      ] 
+    },
+    {
+      "id":  "B4",
+       "actions":  [
+        {
+          "trigger":  {
+            "type":  "timestamp",
+             "data":  "23000"
+          },
+           "event":  {
+            "type": "sendEvent",
+            "data":  "B4stop"
+          } 
+        } 
+      ] 
+    },
+    {
+      "id":  "B4",
+       "actions":  [
+        {
+          "trigger":  {
+            "type":  "timestamp",
+             "data":  "24000"
+          },
+           "event":  {
+            "type": "sendEvent",
+            "data":  "B4startF"
+          } 
+        } 
+      ] 
+    },
+    {
+      "id":  "B3",
+       "actions":  [
+        {
+          "trigger":  {
+            "type":  "timestamp",
+             "data":  "1000"
+          },
+           "event":  {
+            "type": "sendEvent",
+            "data":  "B3startF"
+          } 
+        } 
+      ] 
     }
   ],
    "sequences":  [],

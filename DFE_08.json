@@ -17,13 +17,20 @@
     "part_08",
     "part_09",
     "part_10",
-    "PP",
-    "PP.FloatingX",
-    "PP.FloatingZ",
-    "PP.FloatingY",
-    "PP.Gripper",
-    "PP.Finger1",
-    "PP.Finger2",
+    "B4",
+    "B3",
+    "L",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8",
+    "L9",
+    "L10",
+    "P",
     "Grid",
     "Box"
   ],
@@ -269,196 +276,2855 @@
       }
     },
     {
-      "id":  "PP",
-      "type": "https://w3id.org/ontoeng/factory#Robot",
+      "id":  "B4",
+      "type": "https://w3id.org/ontoeng/factory#Conveyor",
       "representations": [
         {
-          "file": "Pick_and_Place_Robot.glb",
+          "file": "ConveyorPlatformLessB.glb",
           "unit": 1
         }
       ],
-      "position": [-870, 0, 900],
+      "position": [0, 0, -2495],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.1,
+         "friction":  0.0,
+         "MotionType":  "ANIMATED"
+      },
+      "statechart": {
+                         "id":  "B4_SC",
+                         "initial":  "idle",
+                         "states":  {
+                               "idle":  {
+                                     "on":  {
+                                           "B4startF":  "forward",
+                            "B4startB":  "backward"                         
+            },
+                                     "entry":  {
+                                           "action":  "surfaceVelocity",
+                                           "target":  "B4",
+                                           "velocity":  [0, 0, 0]                         
+            }                     
+          },
+                               "forward":  {
+                                     "on":  {
+                                           "B4stop":  "idle"                         
+            },
+                                     "entry":  {
+                                           "action":  "surfaceVelocity",
+                                           "target":  "B4",
+                                           "velocity":  [0, 0, -80]                         
+            }                     
+          },
+                               "backward":  {
+                                     "on":  {
+                                           "B4stop":  "idle"                         
+            },
+                                     "entry":  {
+                                           "action":  "surfaceVelocity",
+                                           "target":  "B4",
+                                           "velocity":  [0, 0, 80]                         
+            }                     
+          }                 
+        }             
+      }
+    },
+    {
+      "id":  "B3",
+      "type": "https://w3id.org/ontoeng/factory#Conveyor",
+      "representations": [
+        {
+          "file": "SlideLess.glb",
+          "unit": 1
+        }
+      ],
+      "position": [135, 0, -2529],
+      "rotation": [0, 0.13, 0],
+      "placementRelTo": "building",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.3,
+         "friction":  0.1,
+         "MotionType":  "STATIC",
+         "ShapeType": "MESH"
+      },
+      "statechart": {
+                         "id":  "B3_SC",
+                         "initial":  "idle",
+                         "states":  {
+                               "idle":  {
+                                     "on":  {
+                                           "B3startF":  "forward",
+                            "B3startB":  "backward"                         
+            },
+                                     "entry":  {
+                                           "action":  "surfaceVelocity",
+                                           "target":  "B3",
+                                           "velocity":  [0, 0, 0]                         
+            }                     
+          },
+                               "forward":  {
+                                     "on":  {
+                                           "B3stop":  "idle"                         
+            },
+                                     "entry":  {
+                                           "action":  "surfaceVelocity",
+                                           "target":  "B3",
+                                           "velocity":  [0, -180, 0]                         
+            }                     
+          },
+                               "backward":  {
+                                     "on":  {
+                                           "B3stop":  "idle"                         
+            },
+                                     "entry":  {
+                                           "action":  "surfaceVelocity",
+                                           "target":  "B3",
+                                           "velocity":  [0, 180, 0]                         
+            }                     
+          }                 
+        }             
+      }
+    },
+    {
+      "id":  "L",
+      "type": "https://w3id.org/ontoeng/factory#Conveyor",
+      "representations": [
+        {
+          "file": "Lifter_Frame.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 0, 1150],
       "rotation": [0, 0, 0],
       "placementRelTo": "building",
       "statechart": {
-                         "id":  "PP_SC",
-                         "initial":  "rest",
-                         "states":  {
-                             "rest":  {
-                                 "on":  {
-               "goPick":  "pick" 
+        "id": "Lifter_SC",
+        "initial": "init",
+        "states": {
+          "init": {
+            "on": {
+              "Lstart": "t1"
             },
-                                 "entry":  [
-                                       {
-                 "action":  "moveTo",
-                 "target":  "PP.FloatingZ",
-                 "position":  [-120, 80, 0] 
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 207, 1416]
               },
-                                       {
-                 "action":  "moveTo",
-                 "target":  "PP.FloatingY",
-                 "position":  [-6, -40, -171]
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 368, 1416]
               },
-                     {
-                 "action":  "moveTo",
-                 "target":  "PP.Finger1",
-                 "position":  [0, -38, 38],
-                "delay": 1000
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 529, 1416]
               },
-                                       {
-                 "action":  "moveTo",
-                 "target":  "PP.Finger2",
-                 "position":  [0, -38, -38],
-                "delay": 1000
-              }                         
-            ]                   
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 690, 1416]
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 851, 1416]
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 1013, 1416]
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 1174, 1416]
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 1335, 1416]
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 1496, 1416]
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 1657, 1416]
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1232]
+              }
+            ]
           },
-                             "pick":  {
-                                 "on":  {
-               "goPlace":  "place" ,
-               "goRest":  "rest" 
+          "t1": {
+            "on": {
+              "Lphase": "t1b"
             },
-                                 "entry":  [
-                     {
-                 "action":  "moveTo",
-                 "target":  "PP.FloatingZ",
-                 "position":  [-120, 80, 0] 
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 368, 1416],
+                "duration": 1300
               },
-                     {
-                 "action":  "moveTo",
-                 "target":  "PP.FloatingY",
-                 "position":  [-6, -175, -171]
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 529, 1416],
+                "duration": 1300
               },
-                     {
-                 "action":  "moveTo",
-                 "target":  "PP.Finger1",
-                 "position":  [0, -38, 3],
-                "delay": 1500
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 690, 1416],
+                "duration": 1300
               },
-                                       {
-                 "action":  "moveTo",
-                 "target":  "PP.Finger2",
-                 "position":  [0, -38, -3],
-                "delay": 1500
-              }       
-            ]                   
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 851, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 1013, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 1174, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 1335, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 1496, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 1657, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [500, 1657, 1416],
+                "duration": 250
+              },
+              {
+                "action": "hide",
+                "target": "part_10"
+              },
+              {
+                "action": "show",
+                "target": "part_10",
+                "placementRelTo": "L1",
+                "position": [0, 23, -250],
+                "delay": 50
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 250
+              }
+            ]
           },
-                             "place":  {
-                                 "on":  {
-               "goRest":  "rest" 
+          "t1b": {
+            "on": {
+              "Lphase": "t1c"
             },
-                                 "entry":  [
-                                       {
-                 "action":  "moveTo",
-                 "target":  "PP.FloatingZ",
-                 "position":  [-120, 80, -200] 
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [500, 207, 1416],
+                "duration": 800
               },
-                        {
-                 "action":  "moveTo",
-                 "target":  "PP.FloatingY",
-                 "position":  [-6, -40, -171]
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 800
+              }
+            ]
+          },
+          "t1c": {
+            "on": {
+              "LnextStep": "t2"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 207, 1416],
+                "duration": 250
               },
-                     {
-                 "action":  "moveTo",
-                 "target":  "PP.Finger1",
-                 "position":  [0, -38, 38],
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 1750
+              }
+            ]
+          },
+          "t2": {
+            "on": {
+              "Lphase": "t2b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 529, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 690, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 851, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 1013, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 1174, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 1335, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 1496, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 1657, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 368, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [500, 1657, 1416],
+                "duration": 250
+              },
+              {
+                "action": "hide",
+                "target": "part_09"
+              },
+              {
+                "action": "show",
+                "target": "part_09",
+                "placementRelTo": "L10",
+                "position": [0, 23, -250],
+                "delay": 50
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 250
+              }
+            ]
+          },
+          "t2b": {
+            "on": {
+              "Lphase": "t2c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [500, 207, 1416],
+                "duration": 800
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 800
+              }
+            ]
+          },
+          "t2c": {
+            "on": {
+              "LnextStep": "t3"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 207, 1416],
+                "duration": 250
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 1750
+              }
+            ]
+          },
+          "t3": {
+            "on": {
+              "Lphase": "t3b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 690, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 851, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 1013, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 1174, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 1335, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 1496, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 1657, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 368, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 529, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [500, 1657, 1416],
+                "duration": 250
+              },
+              {
+                "action": "hide",
+                "target": "part_08"
+              },
+              {
+                "action": "show",
+                "target": "part_08",
+                "placementRelTo": "L9",
+                "position": [0, 23, -250],
+                "delay": 50
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 250
+              }
+            ]
+          },
+          "t3b": {
+            "on": {
+              "Lphase": "t3c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [500, 207, 1416],
+                "duration": 800
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 800
+              }
+            ]
+          },
+          "t3c": {
+            "on": {
+              "LnextStep": "t4"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 207, 1416],
+                "duration": 250
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 1750
+              }
+            ]
+          },
+          "t4": {
+            "on": {
+              "Lphase": "t4b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 851, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 1013, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 1174, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 1335, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 1496, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 1657, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 368, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 529, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 690, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [500, 1657, 1416],
+                "duration": 250
+              },
+              {
+                "action": "hide",
+                "target": "part_07"
+              },
+              {
+                "action": "show",
+                "target": "part_07",
+                "placementRelTo": "L8",
+                "position": [0, 23, -250],
+                "delay": 50
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 250
+              }
+            ]
+          },
+          "t4b": {
+            "on": {
+              "Lphase": "t4c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [500, 207, 1416],
+                "duration": 800
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 800
+              }
+            ]
+          },
+          "t4c": {
+            "on": {
+              "LnextStep": "t5"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 207, 1416],
+                "duration": 250
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 1750
+              }
+            ]
+          },
+          "t5": {
+            "on": {
+              "Lphase": "t5b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 1013, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 1174, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 1335, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 1496, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 1657, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 368, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 529, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 690, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 851, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [500, 1657, 1416],
+                "duration": 250
+              },
+              {
+                "action": "hide",
+                "target": "part_06"
+              },
+              {
+                "action": "show",
+                "target": "part_06",
+                "placementRelTo": "L7",
+                "position": [0, 23, -250],
+                "delay": 50
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 250
+              }
+            ]
+          },
+          "t5b": {
+            "on": {
+              "Lphase": "t5c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [500, 207, 1416],
+                "duration": 800
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 800
+              }
+            ]
+          },
+          "t5c": {
+            "on": {
+              "LnextStep": "t6"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 207, 1416],
+                "duration": 250
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 1750
+              }
+            ]
+          },
+          "t6": {
+            "on": {
+              "Lphase": "t6b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 1174, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 1335, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 1496, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 1657, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 368, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 529, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 690, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 851, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 1013, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [500, 1657, 1416],
+                "duration": 250
+              },
+              {
+                "action": "hide",
+                "target": "part_05"
+              },
+              {
+                "action": "show",
+                "target": "part_05",
+                "placementRelTo": "L6",
+                "position": [0, 23, -250],
+                "delay": 50
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 250
+              }
+            ]
+          },
+          "t6b": {
+            "on": {
+              "Lphase": "t6c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [500, 207, 1416],
+                "duration": 800
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 800
+              }
+            ]
+          },
+          "t6c": {
+            "on": {
+              "LnextStep": "t7"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 207, 1416],
+                "duration": 250
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 1750
+              }
+            ]
+          },
+          "t7": {
+            "on": {
+              "Lphase": "t7b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 1335, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 1496, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 1657, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 368, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 529, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 690, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 851, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 1013, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 1174, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [500, 1657, 1416],
+                "duration": 250
+              },
+              {
+                "action": "hide",
+                "target": "part_04"
+              },
+              {
+                "action": "show",
+                "target": "part_04",
+                "placementRelTo": "L5",
+                "position": [0, 23, -250],
+                "delay": 50
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 250
+              }
+            ]
+          },
+          "t7b": {
+            "on": {
+              "Lphase": "t7c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [500, 207, 1416],
+                "duration": 800
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 800
+              }
+            ]
+          },
+          "t7c": {
+            "on": {
+              "LnextStep": "t8"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 207, 1416],
+                "duration": 250
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 1750
+              }
+            ]
+          },
+          "t8": {
+            "on": {
+              "Lphase": "t8b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 1496, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 1657, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 368, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 529, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 690, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 851, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 1013, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 1174, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 1335, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [500, 1657, 1416],
+                "duration": 250
+              },
+              {
+                "action": "hide",
+                "target": "part_03"
+              },
+              {
+                "action": "show",
+                "target": "part_03",
+                "placementRelTo": "L4",
+                "position": [0, 23, -250],
+                "delay": 50
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 250
+              }
+            ]
+          },
+          "t8b": {
+            "on": {
+              "Lphase": "t8c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [500, 207, 1416],
+                "duration": 800
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 800
+              }
+            ]
+          },
+          "t8c": {
+            "on": {
+              "LnextStep": "t9"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 207, 1416],
+                "duration": 250
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 1750
+              }
+            ]
+          },
+          "t9": {
+            "on": {
+              "Lphase": "t9b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 1657, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 368, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 529, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 690, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 851, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 1013, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 1174, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 1335, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 1496, 1416],
+                "duration": 1300
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [500, 1657, 1416],
+                "duration": 250
+              },
+              {
+                "action": "hide",
+                "target": "part_02"
+              },
+              {
+                "action": "show",
+                "target": "part_02",
+                "placementRelTo": "L3",
+                "position": [0, 23, -250],
+                "delay": 50
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 250
+              }
+            ]
+          },
+          "t9b": {
+            "on": {
+              "Lphase": "t9c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [500, 207, 1416],
+                "duration": 800
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 800
+              }
+            ]
+          },
+          "t9c": {
+            "on": {
+              "LnextStep": "t10"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 207, 1416],
+                "duration": 250
+              },
+              {
+                "action": "hide",
+                "target": "part_10",
+                "delay": 250
+              },
+              {
+                "action": "show",
+                "target": "part_10",
+                "position": [0, 1680, 1166],
+                "delay": 300
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1026],
+                "duration": 1000,
+                "delay": 350
+              },
+              {
+                "action": "hide",
+                "target": "part_10",
+                "delay": 1350
+              },
+              {
+                "action": "show",
+                "target": "part_10",
+                "placementRelTo": "L",
+                "position": [0, 1690, -212],
+                "delay": 1400
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1232],
+                "duration": 250,
+                "delay": 1450
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 1750
+              }
+            ]
+          },
+          "t10": {
+            "on": {
+              "Lphase": "t10b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 368, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 529, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 690, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 851, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 1013, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 1174, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 1335, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 1496, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 1657, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [500, 1657, 1416],
+                "duration": 300
+              },
+              {
+                "action": "hide",
+                "target": "part_01"
+              },
+              {
+                "action": "show",
+                "target": "part_01",
+                "placementRelTo": "L2",
+                "position": [0, 23, -250],
+                "delay": 50
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 300
+              }
+            ]
+          },
+          "t10b": {
+            "on": {
+              "Lphase": "t10c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [500, 207, 1416],
+                "duration": 1200
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 1200
+              }
+            ]
+          },
+          "t10c": {
+            "on": {
+              "LnextStep": "t11"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 207, 1416],
+                "duration": 300
+              },
+              {
+                "action": "hide",
+                "target": "part_09",
+                "delay": 300
+              },
+              {
+                "action": "show",
+                "target": "part_09",
+                "position": [0, 1680, 1166],
+                "delay": 350
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1026],
+                "duration": 1000,
+                "delay": 400
+              },
+              {
+                "action": "hide",
+                "target": "part_09",
+                "delay": 1400
+              },
+              {
+                "action": "show",
+                "target": "part_09",
+                "placementRelTo": "L",
+                "position": [0, 1690, -212],
+                "delay": 1450
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1232],
+                "duration": 250,
                 "delay": 1500
               },
-                                       {
-                 "action":  "moveTo",
-                 "target":  "PP.Finger2",
-                 "position":  [0, -38, -38],
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 2500
+              }
+            ]
+          },
+          "t11": {
+            "on": {
+              "Lphase": "t11b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 368, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 529, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 690, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 851, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 1013, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 1174, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 1335, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 1496, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 1657, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [500, 1657, 1416],
+                "duration": 300
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 300
+              }
+            ]
+          },
+          "t11b": {
+            "on": {
+              "Lphase": "t11c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [500, 207, 1416],
+                "duration": 1200
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 1200
+              }
+            ]
+          },
+          "t11c": {
+            "on": {
+              "LnextStep": "t12"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 207, 1416],
+                "duration": 300
+              },
+              {
+                "action": "hide",
+                "target": "part_08",
+                "delay": 300
+              },
+              {
+                "action": "show",
+                "target": "part_08",
+                "position": [0, 1680, 1166],
+                "delay": 350
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1026],
+                "duration": 1000,
+                "delay": 400
+              },
+              {
+                "action": "hide",
+                "target": "part_08",
+                "delay": 1400
+              },
+              {
+                "action": "show",
+                "target": "part_08",
+                "placementRelTo": "L",
+                "position": [0, 1690, -212],
+                "delay": 1450
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1232],
+                "duration": 250,
                 "delay": 1500
-              }                     
-            ]                   
-          }                 
-        }               
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 2500
+              }
+            ]
+          },
+          "t12": {
+            "on": {
+              "Lphase": "t12b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 529, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 690, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 851, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 1013, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 1174, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 1335, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 1496, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 1657, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 368, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [500, 1657, 1416],
+                "duration": 300
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 300
+              }
+            ]
+          },
+          "t12b": {
+            "on": {
+              "Lphase": "t12c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [500, 207, 1416],
+                "duration": 1200
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 1200
+              }
+            ]
+          },
+          "t12c": {
+            "on": {
+              "LnextStep": "t13"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 207, 1416],
+                "duration": 300
+              },
+              {
+                "action": "hide",
+                "target": "part_07",
+                "delay": 300
+              },
+              {
+                "action": "show",
+                "target": "part_07",
+                "position": [0, 1680, 1166],
+                "delay": 350
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1026],
+                "duration": 1000,
+                "delay": 400
+              },
+              {
+                "action": "hide",
+                "target": "part_07",
+                "delay": 1400
+              },
+              {
+                "action": "show",
+                "target": "part_07",
+                "placementRelTo": "L",
+                "position": [0, 1690, -212],
+                "delay": 1450
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1232],
+                "duration": 250,
+                "delay": 1500
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 2500
+              }
+            ]
+          },
+          "t13": {
+            "on": {
+              "Lphase": "t13b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 690, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 851, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 1013, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 1174, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 1335, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 1496, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 1657, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 368, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 529, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [500, 1657, 1416],
+                "duration": 300
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 300
+              }
+            ]
+          },
+          "t13b": {
+            "on": {
+              "Lphase": "t13c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [500, 207, 1416],
+                "duration": 1200
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 1200
+              }
+            ]
+          },
+          "t13c": {
+            "on": {
+              "LnextStep": "t14"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 207, 1416],
+                "duration": 300
+              },
+              {
+                "action": "hide",
+                "target": "part_06",
+                "delay": 300
+              },
+              {
+                "action": "show",
+                "target": "part_06",
+                "position": [0, 1680, 1166],
+                "delay": 350
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1026],
+                "duration": 1000,
+                "delay": 400
+              },
+              {
+                "action": "hide",
+                "target": "part_06",
+                "delay": 1400
+              },
+              {
+                "action": "show",
+                "target": "part_06",
+                "placementRelTo": "L",
+                "position": [0, 1690, -212],
+                "delay": 1450
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1232],
+                "duration": 250,
+                "delay": 1500
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 2500
+              }
+            ]
+          },
+          "t14": {
+            "on": {
+              "Lphase": "t14b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 851, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 1013, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 1174, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 1335, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 1496, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 1657, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 368, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 529, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 690, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [500, 1657, 1416],
+                "duration": 300
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 300
+              }
+            ]
+          },
+          "t14b": {
+            "on": {
+              "Lphase": "t14c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [500, 207, 1416],
+                "duration": 1200
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 1200
+              }
+            ]
+          },
+          "t14c": {
+            "on": {
+              "LnextStep": "t15"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 207, 1416],
+                "duration": 300
+              },
+              {
+                "action": "hide",
+                "target": "part_05",
+                "delay": 300
+              },
+              {
+                "action": "show",
+                "target": "part_05",
+                "position": [0, 1680, 1166],
+                "delay": 350
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1026],
+                "duration": 1000,
+                "delay": 400
+              },
+              {
+                "action": "hide",
+                "target": "part_05",
+                "delay": 1400
+              },
+              {
+                "action": "show",
+                "target": "part_05",
+                "placementRelTo": "L",
+                "position": [0, 1690, -212],
+                "delay": 1450
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1232],
+                "duration": 250,
+                "delay": 1500
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 2500
+              }
+            ]
+          },
+          "t15": {
+            "on": {
+              "Lphase": "t15b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 1013, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 1174, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 1335, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 1496, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 1657, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 368, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 529, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 690, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 851, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [500, 1657, 1416],
+                "duration": 300
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 300
+              }
+            ]
+          },
+          "t15b": {
+            "on": {
+              "Lphase": "t15c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [500, 207, 1416],
+                "duration": 1200
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 1200
+              }
+            ]
+          },
+          "t15c": {
+            "on": {
+              "LnextStep": "t16"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 207, 1416],
+                "duration": 300
+              },
+              {
+                "action": "hide",
+                "target": "part_04",
+                "delay": 300
+              },
+              {
+                "action": "show",
+                "target": "part_04",
+                "position": [0, 1680, 1166],
+                "delay": 350
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1026],
+                "duration": 1000,
+                "delay": 400
+              },
+              {
+                "action": "hide",
+                "target": "part_04",
+                "delay": 1400
+              },
+              {
+                "action": "show",
+                "target": "part_04",
+                "placementRelTo": "L",
+                "position": [0, 1690, -212],
+                "delay": 1450
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1232],
+                "duration": 250,
+                "delay": 1500
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 2500
+              }
+            ]
+          },
+          "t16": {
+            "on": {
+              "Lphase": "t16b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 1174, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 1335, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 1496, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 1657, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 368, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 529, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 690, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 851, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 1013, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [500, 1657, 1416],
+                "duration": 300
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 300
+              }
+            ]
+          },
+          "t16b": {
+            "on": {
+              "Lphase": "t16c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [500, 207, 1416],
+                "duration": 1200
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 1200
+              }
+            ]
+          },
+          "t16c": {
+            "on": {
+              "LnextStep": "t17"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 207, 1416],
+                "duration": 300
+              },
+              {
+                "action": "hide",
+                "target": "part_03",
+                "delay": 300
+              },
+              {
+                "action": "show",
+                "target": "part_03",
+                "position": [0, 1680, 1166],
+                "delay": 350
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1026],
+                "duration": 1000,
+                "delay": 400
+              },
+              {
+                "action": "hide",
+                "target": "part_03",
+                "delay": 1400
+              },
+              {
+                "action": "show",
+                "target": "part_03",
+                "placementRelTo": "L",
+                "position": [0, 1690, -212],
+                "delay": 1450
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1232],
+                "duration": 250,
+                "delay": 1500
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 2500
+              }
+            ]
+          },
+          "t17": {
+            "on": {
+              "Lphase": "t17b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 1335, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 1496, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 1657, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 368, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 529, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 690, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 851, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 1013, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 1174, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [500, 1657, 1416],
+                "duration": 300
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 300
+              }
+            ]
+          },
+          "t17b": {
+            "on": {
+              "Lphase": "t17c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [500, 207, 1416],
+                "duration": 1200
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 1200
+              }
+            ]
+          },
+          "t17c": {
+            "on": {
+              "LnextStep": "t18"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 207, 1416],
+                "duration": 300
+              },
+              {
+                "action": "hide",
+                "target": "part_02",
+                "delay": 300
+              },
+              {
+                "action": "show",
+                "target": "part_02",
+                "position": [0, 1680, 1166],
+                "delay": 350
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1026],
+                "duration": 1000,
+                "delay": 400
+              },
+              {
+                "action": "hide",
+                "target": "part_02",
+                "delay": 1400
+              },
+              {
+                "action": "show",
+                "target": "part_02",
+                "placementRelTo": "L",
+                "position": [0, 1690, -212],
+                "delay": 1450
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1232],
+                "duration": 250,
+                "delay": 1500
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 2500
+              }
+            ]
+          },
+          "t18": {
+            "on": {
+              "Lphase": "t18b"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L1",
+                "position": [0, 1496, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L2",
+                "position": [0, 1657, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L4",
+                "position": [0, 368, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L5",
+                "position": [0, 529, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L6",
+                "position": [0, 690, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L7",
+                "position": [0, 851, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L8",
+                "position": [0, 1013, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L9",
+                "position": [0, 1174, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L10",
+                "position": [0, 1335, 1416],
+                "duration": 1800
+              },
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [500, 1657, 1416],
+                "duration": 300
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 300
+              }
+            ]
+          },
+          "t18b": {
+            "on": {
+              "Lphase": "t18c"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [500, 207, 1416],
+                "duration": 1200
+              },
+              {
+                "action": "sendEvent",
+                "event": "Lphase",
+                "delay": 1200
+              }
+            ]
+          },
+          "t18c": {
+            "on": {
+              "LnextStep": "fin"
+            },
+            "entry": [
+              {
+                "action": "moveTo",
+                "target": "L3",
+                "position": [0, 207, 1416],
+                "duration": 300
+              },
+              {
+                "action": "hide",
+                "target": "part_01",
+                "delay": 300
+              },
+              {
+                "action": "show",
+                "target": "part_01",
+                "position": [0, 1680, 1166],
+                "delay": 350
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1026],
+                "duration": 1000,
+                "delay": 400
+              },
+              {
+                "action": "hide",
+                "target": "part_01",
+                "delay": 1400
+              },
+              {
+                "action": "show",
+                "target": "part_01",
+                "placementRelTo": "L",
+                "position": [0, 1690, -212],
+                "delay": 1450
+              },
+              {
+                "action": "moveTo",
+                "target": "P",
+                "position": [0, 1718, 1232],
+                "duration": 250,
+                "delay": 1500
+              },
+              {
+                "action": "sendEvent",
+                "event": "LnextStep",
+                "delay": 2500
+              }
+            ]
+          },
+          "fin": {
+            
+          }
+        }
       }
     },
     {
-      "id":  "PP.FloatingX",
-      "type": "https://w3id.org/ontoeng/factory#RobotArm",
+      "id":  "L1",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
       "representations": [
         {
-          "file": "Pick_and_Place_Robot.glb#PP_Floating_X",
+          "file": "Lifter_Platform.glb",
           "unit": 1
         }
       ],
-      "placementRelTo": "PP",
-      "parentObject": "PP"
-    },
-    {
-      "id":  "PP.FloatingZ",
-      "type": "https://w3id.org/ontoeng/factory#RobotArm",
-      "representations": [
-        {
-          "file": "Pick_and_Place_Robot.glb#PP_Floating_Z",
-          "unit": 1
-        }
-      ],
-      "placementRelTo": "PP.FloatingX",
-      "parentObject": "PP.FloatingX"
-    },
-    {
-      "id":  "PP.FloatingY",
-      "type": "https://w3id.org/ontoeng/factory#RobotArm",
-      "representations": [
-        {
-          "file": "Pick_and_Place_Robot.glb#PP_Floating_Y",
-          "unit": 1
-        }
-      ],
-      "placementRelTo": "PP.FloatingZ",
-      "parentObject": "PP.FloatingZ"
-    },
-    {
-      "id":  "PP.Gripper",
-      "type": "https://w3id.org/ontoeng/factory#JawGripper",
-      "representations": [
-        {
-          "file": "Pick_and_Place_Robot.glb#PP_Gripper",
-          "unit": 1
-        }
-      ],
-      "placementRelTo": "PP.FloatingY",
-      "parentObject": "PP.FloatingY"
-    },
-    {
-      "id":  "PP.Finger1",
-      "type": "https://w3id.org/ontoeng/factory#JawFinger",
-      "representations": [
-        {
-          "file": "Pick_and_Place_Robot.glb#PP_Finger1",
-          "unit": 1
-        }
-      ],
-      "placementRelTo": "PP.Gripper",
-      "parentObject": "PP.Gripper",
+      "position": [0, 207, 1416],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "parentObject": "L",
       "properties": {
         "mass":  0,
-          "restitution":  0.0,
-         "friction":  0.0,
+          "restitution":  0.1,
+         "friction":  0.9,
          "MotionType":  "ANIMATED",
-         "isTrigger":  true
+         "ShapeType": "MESH"
       }
     },
     {
-      "id":  "PP.Finger2",
-      "type": "https://w3id.org/ontoeng/factory#JawFinger",
+      "id":  "L2",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
       "representations": [
         {
-          "file": "Pick_and_Place_Robot.glb#PP_Finger2",
+          "file": "Lifter_Platform.glb",
           "unit": 1
         }
       ],
-      "placementRelTo": "PP.Gripper",
-      "parentObject": "PP.Gripper",
+      "position": [0, 414, 1416],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "parentObject": "L",
       "properties": {
         "mass":  0,
-          "restitution":  0.0,
-         "friction":  0.0,
+          "restitution":  0.1,
+         "friction":  0.9,
          "MotionType":  "ANIMATED",
-         "isTrigger":  true
+         "ShapeType": "MESH"
+      }
+    },
+    {
+      "id":  "L3",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Lifter_Platform.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 621, 1416],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "parentObject": "L",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.1,
+         "friction":  0.9,
+         "MotionType":  "ANIMATED",
+         "ShapeType": "MESH"
+      }
+    },
+    {
+      "id":  "L4",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Lifter_Platform.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 828, 1416],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "parentObject": "L",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.1,
+         "friction":  0.9,
+         "MotionType":  "ANIMATED",
+         "ShapeType": "MESH"
+      }
+    },
+    {
+      "id":  "L5",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Lifter_Platform.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 1035, 1416],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "parentObject": "L",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.1,
+         "friction":  0.9,
+         "MotionType":  "ANIMATED",
+         "ShapeType": "MESH"
+      }
+    },
+    {
+      "id":  "L6",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Lifter_Platform.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 1242, 1416],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "parentObject": "L",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.1,
+         "friction":  0.9,
+         "MotionType":  "ANIMATED",
+         "ShapeType": "MESH"
+      }
+    },
+    {
+      "id":  "L7",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Lifter_Platform.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 1449, 1416],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "parentObject": "L",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.1,
+         "friction":  0.9,
+         "MotionType":  "ANIMATED",
+         "ShapeType": "MESH"
+      }
+    },
+    {
+      "id":  "L8",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Lifter_Platform.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 1657, 1416],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "parentObject": "L",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.1,
+         "friction":  0.9,
+         "MotionType":  "ANIMATED",
+         "ShapeType": "MESH"
+      }
+    },
+    {
+      "id":  "L9",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Lifter_Platform.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 1496, 1416],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "parentObject": "L",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.1,
+         "friction":  0.9,
+         "MotionType":  "ANIMATED",
+         "ShapeType": "MESH"
+      }
+    },
+    {
+      "id":  "L10",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Lifter_Platform.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 1657, 1416],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "parentObject": "L",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.1,
+         "friction":  0.9,
+         "MotionType":  "ANIMATED",
+         "ShapeType": "MESH"
+      }
+    },
+    {
+      "id":  "P",
+      "type": "https://w3id.org/ontoeng/factory#Artifact",
+      "representations": [
+        {
+          "file": "Piston.glb",
+          "unit": 1
+        }
+      ],
+      "position": [0, 1718, 1232],
+      "rotation": [0, 0, 0],
+      "placementRelTo": "building",
+      "parentObject": "L",
+      "properties": {
+        "mass":  0,
+          "restitution":  0.1,
+         "friction":  0.9,
+         "MotionType":  "ANIMATED",
+         "ShapeType": "BOX"
       }
     },
     {
